@@ -1,0 +1,40 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# mem0-local — single source of truth for all configuration.
+# This is the ONLY config file. Edit here, then run: make setup && make up
+# All-local stack: no API keys, no Ollama. Values are parsed natively by the
+# backend (tomllib), the MCP server, and Vite. No .env file exists.
+# ─────────────────────────────────────────────────────────────────────────────
+
+[api]
+url = "http://localhost:8888"          # mem0 REST API (frontend proxy target + MCP base)
+
+[profile]
+default = "default"                     # active profile / namespace for memories
+model_tag = "sonnet"                    # default model tag applied to stored memories
+
+[embedder]
+model = "multi-qa-MiniLM-L6-cos-v1"     # local HuggingFace sentence-transformers model
+dims  = 384                             # embedding dimensions (feeds embedder AND qdrant)
+
+[memory]
+infer = false                           # store memories verbatim — never call an LLM
+
+[qdrant]
+host = "qdrant"
+port = 6333
+collection = "memories"
+
+[postgres]
+host = "postgres"
+port = 5432
+db = "postgres"
+user = "postgres"
+password = "mem0-local-password-change-me"
+app_db = "mem0_app"
+
+[server]
+auth_disabled = true
+jwt_secret = "change-me-generate-a-random-secret"
+dashboard_url = "http://localhost:3000"
+telemetry = false
+request_log_retention_days = 30
